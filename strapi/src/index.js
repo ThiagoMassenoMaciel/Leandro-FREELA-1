@@ -38,6 +38,7 @@ module.exports = {
           process.env.GMAIL_DEFAULT_FROM || "umteste919@gmail.com";
 
         // Buscamos o registro novamente trazendo os metadados do arquivo anexado (populate)
+
         strapi
           .documents(context.uid)
           .findOne({
@@ -156,6 +157,7 @@ module.exports = {
             .then(() =>
               console.log(`[SUCESSO] Email enviado para ${emailInscrito}!`),
             )
+
             .catch((err) =>
               console.error(
                 `[ERRO NODEMAILER]:`,
