@@ -115,7 +115,7 @@ const FormularioJuridico4 = () => {
 
     if (resultado.success) {
       alert(
-        "Formulário enviado com sucesso! PDF baixado e você receberá por e-mail em breve.",
+        "Formulário enviado com sucesso! Em breve, entrarei em contato com você.",
       );
     } else {
       alert(
