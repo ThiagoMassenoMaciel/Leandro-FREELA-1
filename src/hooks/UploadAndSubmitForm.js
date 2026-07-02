@@ -1,9 +1,11 @@
 // src/hooks/UploadAndSubmitForm.js
 import axios from "axios";
 import UseFrontURL from "./UseFrontURL.js";
+import UseStrapiURL from "./UseStrapiURL.js";
 
 const UploadAndSubmitForm = async (formData, pdfBlob, pdfName) => {
-  const BASE_URL = UseFrontURL();
+  const BASE_URL = UseStrapiURL();
+  const FRONT_URL = UseFrontURL();
 
   console.log(
     "\n formData: \n-------------",
@@ -35,11 +37,11 @@ const UploadAndSubmitForm = async (formData, pdfBlob, pdfName) => {
         telefone: formData.telefone,
         area: formData.area,
         pdf_file: uploadedFileId, // ← Liga o PDF ao registro
-        status: "Pendente",
+        statuss: "Pendente",
       },
     };
     console.log(
-      "\n antes de executar requisição axios aqui código funciona \n",
+      "\n antes de executar 2º requisição axios aqui código funciona \n",
     );
 
     await axios.post(
@@ -51,7 +53,7 @@ const UploadAndSubmitForm = async (formData, pdfBlob, pdfName) => {
 
     return { success: true };
   } catch (error) {
-    console.error("Erro ao enviar formulário:\n"); //, error, error.message
+    console.error("Erro ao enviar formulário :\n"); //, error, error.message
     console.log("---------------", error);
     return { success: false, error: error.message };
   }

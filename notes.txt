@@ -18,3 +18,6 @@ npx tailwindcss init -p
     encontrei um problema eu não consigo baixar o executavel tailwind dentro da pasta .bin dentro da pasta node modules , o que eu coloco no arquivo tailwind.config.json não é executado para o projeto . com este arquivo estava tentando personalizar algumas coisas de tailwind 
 
     aprendi a não passar mais de 20 minutos em uma coisa que inventei na hora e nem estava no escopo do projeto . pedi ajuda o chatGPT e mesmo assim não resolveu e passei muito tempo numa funcionalidade que nem precisava customizar box-shadow
+
+
+-=-=-=-=-=-=-=// O ERRO (quando recebe email de boas vindas estava com link do botão EXPLORAR BLOG errado) DE NAO ter o link para o blog correto e de não estar enviando email com pdf do cadastro no form para GMAIL do leandro é porque isso deve ser feito no arquivo index.js dentro da pasta strapi/src/index.js

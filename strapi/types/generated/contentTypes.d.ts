@@ -426,6 +426,12 @@ export interface ApiFormularioInscricaoFormularioInscricao
           localized: true;
         };
       }>;
+    pdf_file: Schema.Attribute.Media<"files"> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     publishedAt: Schema.Attribute.DateTime;
     statuss: Schema.Attribute.Enumeration<
       ["Pendente", "Enviado", "Arquivado"]
