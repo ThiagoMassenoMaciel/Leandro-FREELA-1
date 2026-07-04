@@ -22,43 +22,43 @@ const FormularioJuridico = () => {
       case "Direito Trabalhista":
         return (
           <>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Você é empregado, empregador ou ex-empregado?
             </label>
             <input
               name="vinculo"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Qual é/era o seu cargo e tempo de serviço?
             </label>
             <input
               name="cargo_tempo"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Está com verbas rescisórias em aberto?
             </label>
             <input
               name="verbas"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">Houve demissão? Como ocorreu?</label>
+            <label className="mt-4 block">Houve demissão? Como ocorreu?</label>
             <input
               name="demissao"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Já tentou acordo com a empresa?
             </label>
             <input
               name="acordo_empresa"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
           </>
         );
@@ -66,11 +66,11 @@ const FormularioJuridico = () => {
       case "Direito de Família":
         return (
           <>
-            <label className="block mt-4">Tipo de situação:</label>
+            <label className="mt-4 block">Tipo de situação:</label>
             <select
               name="situacao_familia"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option value="">Selecione</option>
               <option>Divórcio</option>
@@ -80,31 +80,31 @@ const FormularioJuridico = () => {
               <option>Partilha de bens</option>
               <option>Outro</option>
             </select>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Existe relacionamento formalizado?
             </label>
             <select
               name="relacionamento_formal"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
             </select>
-            <label className="block mt-4">Há filhos menores envolvidos?</label>
+            <label className="mt-4 block">Há filhos menores envolvidos?</label>
             <select
               name="filhos_menores"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
             </select>
-            <label className="block mt-4">Existe acordo entre as partes?</label>
+            <label className="mt-4 block">Existe acordo entre as partes?</label>
             <select
               name="acordo_partes"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
@@ -115,30 +115,30 @@ const FormularioJuridico = () => {
       case "Direito Previdenciário":
         return (
           <>
-            <label className="block mt-4">Você já contribuiu com o INSS?</label>
+            <label className="mt-4 block">Você já contribuiu com o INSS?</label>
             <select
               name="contribuiu_inss"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
             </select>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Qual benefício está buscando ou teve negado?
             </label>
             <input
               name="beneficio"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Já entrou com pedido administrativo no INSS?
             </label>
             <select
               name="pedido_inss"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
@@ -149,34 +149,34 @@ const FormularioJuridico = () => {
       case "Direito Criminal":
         return (
           <>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Você está sendo acusado ou é a vítima?
             </label>
             <select
               name="envolvimento"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Acusado</option>
               <option>Vítima</option>
               <option>Testemunha</option>
             </select>
-            <label className="block mt-4">Já há processo em andamento?</label>
+            <label className="mt-4 block">Já há processo em andamento?</label>
             <select
               name="processo_andamento"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
             </select>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Em qual cidade e estado ocorreu o fato?
             </label>
             <input
               name="local_fato"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
           </>
         );
@@ -184,28 +184,28 @@ const FormularioJuridico = () => {
       case "Direito Tributário":
         return (
           <>
-            <label className="block mt-4">Pessoa Física ou Jurídica?</label>
+            <label className="mt-4 block">Pessoa Física ou Jurídica?</label>
             <select
               name="tipo_pessoa"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Física</option>
               <option>Jurídica (empresa)</option>
             </select>
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Qual o tipo de tributo envolvido?
             </label>
             <input
               name="tipo_tributo"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">Existe débito em aberto?</label>
+            <label className="mt-4 block">Existe débito em aberto?</label>
             <select
               name="debito_aberto"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
@@ -216,19 +216,19 @@ const FormularioJuridico = () => {
       case "Consultas Contratuais / Revisão de Contratos":
         return (
           <>
-            <label className="block mt-4">Tipo de contrato:</label>
+            <label className="mt-4 block">Tipo de contrato:</label>
             <input
               name="tipo_contrato"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               Qual o objetivo da revisão ou análise?
             </label>
             <input
               name="objetivo_revisao"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
           </>
         );
@@ -236,19 +236,19 @@ const FormularioJuridico = () => {
       case "Conciliação ou Mediação":
         return (
           <>
-            <label className="block mt-4">Qual é o conflito em questão?</label>
+            <label className="mt-4 block">Qual é o conflito em questão?</label>
             <input
               name="descricao_conflito"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             />
-            <label className="block mt-4">
+            <label className="mt-4 block">
               A outra parte está disposta ao diálogo?
             </label>
             <select
               name="disposicao_dialogo"
               onChange={handleChange}
-              className="border p-2 w-full"
+              className="w-full border p-2"
             >
               <option>Sim</option>
               <option>Não</option>
@@ -263,8 +263,8 @@ const FormularioJuridico = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-4">
-      <h1 className="text-xl font-bold mb-4">
+    <div className="mx-auto max-w-2xl p-4">
+      <h1 className="mb-4 text-xl font-bold">
         Formulário de Atendimento Jurídico
       </h1>
 
@@ -275,7 +275,7 @@ const FormularioJuridico = () => {
       <select
         name="horario"
         onChange={handleChange}
-        className="border p-2 w-full mb-2"
+        className="mb-2 w-full border p-2"
       >
         <option>Manhã</option>
         <option>Tarde</option>
@@ -286,7 +286,7 @@ const FormularioJuridico = () => {
       <select
         name="urgencia"
         onChange={handleChange}
-        className="border p-2 w-full mb-2"
+        className="mb-2 w-full border p-2"
       >
         <option>Alta</option>
         <option>Média</option>
@@ -299,7 +299,7 @@ const FormularioJuridico = () => {
       <input
         name="tempo_atendimento"
         onChange={handleChange}
-        className="border p-2 w-full mb-4"
+        className="mb-4 w-full border p-2"
       />
 
       {/* Tópico 2 - Situação Jurídica */}
@@ -310,7 +310,7 @@ const FormularioJuridico = () => {
         name="area"
         value={areaSelecionada}
         onChange={(e) => setAreaSelecionada(e.target.value)}
-        className="border p-2 w-full mb-4"
+        className="mb-4 w-full border p-2"
       >
         <option value="">
           Selecione qual é a área jurídica que esta relacionada ao seu caso :
