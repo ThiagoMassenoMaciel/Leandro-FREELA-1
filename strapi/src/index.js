@@ -1,9 +1,6 @@
 "use strict";
 
 module.exports = {
-  // O método register roda antes da aplicação ligar por completo.
-  // É o lugar perfeito para injetarmos o Middleware do Document Service.
-
   register({ strapi }) {
     strapi.documents.use(async (context, next) => {
       // 1. RASTREADOR: Vai gritar no terminal toda vez que algo for salvo no banco
@@ -35,11 +32,9 @@ module.exports = {
           `\n[STRAPI FORM] Novo formulário recebido! ID: ${result.id}. Processando anexo...`,
         );
 
-        // O GMAIL_DEFAULT_FROM será usado como remetente e destinatário, conforme solicitado
         const emailDestinatario =
           process.env.GMAIL_DEFAULT_FROM || "umteste919@gmail.com";
 
-        // Buscamos o registro novamente trazendo os metadados do arquivo anexado (populate)
         strapi
           .documents(context.uid)
           .findOne({
@@ -56,7 +51,6 @@ module.exports = {
               return;
             }
 
-            // Constrói o caminho absoluto do arquivo armazenado na pasta public do Strapi
             const path = require("path");
             const fs = require("fs");
             const caminhoAbsolutoPdf = path.join(
@@ -76,7 +70,6 @@ module.exports = {
               `[STRAPI FORM] Arquivo localizado com sucesso. Enviando e-mail para ${emailDestinatario}...`,
             );
 
-            // CORREÇÃO: Envelopando o HTML original para os provedores de email não bloquearem
             const htmlCorpoEmail = `
             <!DOCTYPE html>
             <html>
@@ -91,19 +84,18 @@ module.exports = {
             </html>
         `;
 
-            // Dispara o e-mail utilizando a API de e-mails oficial do Strapi 5
             await strapi
               .plugin("email")
               .service("email")
               .send({
                 to: emailDestinatario,
-                from: emailDestinatario, // Remetente e destinatário iguais conforme solicitado
+                from: emailDestinatario,
                 subject: `Ficha Jurídica de Consulta - ${formCompleto.nome || "Novo Cliente"}`,
                 html: htmlCorpoEmail,
                 attachments: [
                   {
                     filename: arquivoPdf.name || `Ficha_Consulta.pdf`,
-                    path: caminhoAbsolutoPdf, // Passa o caminho físico para o Nodemailer ler o arquivo
+                    path: caminhoAbsolutoPdf,
                   },
                 ],
               });
@@ -135,7 +127,6 @@ module.exports = {
 
           const fromEMAIL = process.env.GMAIL_DEFAULT_FROM;
 
-          // CORREÇÃO: Envelopando o HTML original
           const htmlBoasVindas = `
             <!DOCTYPE html>
             <html>
@@ -182,6 +173,7 @@ module.exports = {
         }
       }
 
+      /* tentativa anterior CONSEGUI ENVIAR EMAILS FALTAVA SO RENDERIZAR TUDO HTML TITULO E RESUMO DO BLOG
       // =========================================================================
       // 3. AVISO DE NOVO POST PARA INSCRITOS
       // =========================================================================
@@ -195,11 +187,9 @@ module.exports = {
           context.action === "publish";
 
         if (publishedNow) {
-          console.log(
-            `[STRAPI DEBUG] Post publicado. Buscando dados completos do banco...`,
-          );
+          console.log(`[STRAPI DEBUG] Post publicado. Buscando inscritos...`);
 
-          // Utilizando exatamente a extração de dados do seu index_3.js original
+          // Extraindo DIRETAMENTE do result, como no seu código original index_3.js
           const titulo =
             result.titulo_do_blog || result.titulo_caso_juridico || "";
           const resumo =
@@ -210,7 +200,13 @@ module.exports = {
 
           const baseUrl = process.env.FRONTEND_URL || "http://localhost:5173";
           const isBlog = context.uid.includes("blog");
-          const link = `${baseUrl}/${isBlog ? "blogs" : "galerias"}/${slug}`;
+
+          const urlPARAMETER = slug ? true : false;
+
+          const link = `${baseUrl}/${isBlog ? `blog${urlPARAMETER ? "" : "s"}` : `galeria${urlPARAMETER ? "" : "s"}`}/${slug}`;
+
+          console.log("\nlink:", link, "\n");
+
           const fromEMAIL = process.env.GMAIL_DEFAULT_FROM;
 
           strapi.db
@@ -223,26 +219,29 @@ module.exports = {
                 `[STRAPI DEBUG] Enviando aviso formatado para ${inscritos.length} cliente(s).`,
               );
 
-              // CORREÇÃO: Seu bloco HTML exato, agora protegido pelas tags html/body
+              // O seu bloco HTML exato, agora envelopado nas tags para o Gmail renderizar as <div>
               const htmlNovoPost = `
-              <!DOCTYPE html>
-              <html>
-                <body>
-                  <div style="font-family: Arial, sans-serif; line-height:1.6; color:#222; max-width:600px; margin:0 auto; background-color: #ffffff;">
-                    <h2 style="margin:0 0 12px 0; color: #111;">${titulo}</h2>
-                    <p style="margin:0 0 16px 0; font-size: 16px;">${resumo}</p>
-                    <p style="margin:0 0 24px 0;">
-                      <a href="${link}" style="background:#111; color:#fff; padding:12px 24px; border-radius:6px; text-decoration:none; display:inline-block; font-weight: bold;">
-                        Ler post completo
-                      </a>
-                    </p>
-                    <hr style="border:none; border-top:1px solid #ddd; margin:32px 0;">
-                    <p style="font-size:12px; color:#666;">Você recebeu este e-mail porque se inscreveu na nossa newsletter.</p>
-                    <h3 style="margin:0; color:#333;">Advogado Leandro Viana</h3>
-                  </div>
-                </body>
-              </html>
-            `;
+                <!DOCTYPE html>
+                <html>
+                  <head>
+                    <meta charset="utf-8">
+                  </head>
+                  <body style="background-color: #f9f9f9; padding: 20px;">
+                    <div style="font-family: Arial, sans-serif; line-height:1.6; color:#222; max-width:600px; margin:0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; border: 1px solid #eaeaea;">
+                      <h2 style="margin:0 0 12px 0; color: #111;">${titulo}</h2>
+                      <p style="margin:0 0 16px 0; font-size: 16px;">${resumo}</p>
+                      <p style="margin:0 0 24px 0;">
+                        <a href="${link}" style="background:#111; color:#fff; padding:12px 24px; border-radius:6px; text-decoration:none; display:inline-block; font-weight: bold;">
+                          Ler post completo
+                        </a>
+                      </p>
+                      <hr style="border:none; border-top:1px solid #ddd; margin:32px 0;">
+                      <p style="font-size:12px; color:#666;">Você recebeu este e-mail porque se inscreveu na nossa newsletter.</p>
+                      <h3 style="margin:0; color:#333;">Advogado Leandro Viana</h3>
+                    </div>
+                  </body>
+                </html>
+              `;
 
               for (const { email } of inscritos) {
                 try {
@@ -262,9 +261,137 @@ module.exports = {
                   );
                 }
               }
+            })
+            .catch((error) => {
+              console.error(
+                `[STRAPI DEBUG] Erro ao buscar inscritos no banco:`,
+                error,
+              );
             });
         }
       }
+*/
+      //tentativa de renderizar todo html titulo e resumo
+      // =========================================================================
+      // 3. AVISO DE NOVO POST PARA INSCRITOS
+      // =========================================================================
+      if (
+        context.uid.includes("blog") ||
+        context.uid.includes("casos-juridico")
+      ) {
+        const publishedNow =
+          (context.action === "create" && !!result.publishedAt) ||
+          (context.action === "update" && !!result.publishedAt) ||
+          context.action === "publish";
+
+        if (publishedNow) {
+          console.log(
+            `[STRAPI DEBUG] Post publicado (Ação: ${context.action}). Buscando dados no banco...`,
+          );
+
+          // AQUI ESTÁ A SOLUÇÃO: Vamos direto ao banco de dados pelo documentId
+          // Isso garante que puxaremos o texto real, independentemente do que veio no 'result' da ação publish
+          strapi.db
+            .query(context.uid)
+            .findOne({
+              where: { documentId: result.documentId },
+            })
+            .then((postCompleto) => {
+              if (!postCompleto) return;
+
+              // Extraindo as variáveis do postCompleto vindo fresquinho do banco de dados
+              const titulo =
+                postCompleto.titulo_do_blog ||
+                postCompleto.titulo_caso_juridico ||
+                "";
+              const resumo =
+                postCompleto.resumo_do_assunto_do_blog ||
+                postCompleto.resumo_desse_caso_juridico_no_max_13_palavras ||
+                "";
+              const slug =
+                postCompleto.slug_do_blog ||
+                postCompleto.slug_caso_juridico ||
+                "";
+
+              const baseUrl =
+                process.env.FRONTEND_URL || "http://localhost:5173";
+              const isBlog = context.uid.includes("blog");
+
+              const urlPARAMETER = slug ? true : false;
+              const link = `${baseUrl}/${isBlog ? `blog${urlPARAMETER ? "" : "s"}` : `galeria${urlPARAMETER ? "" : "s"}`}/${slug}`;
+
+              const fromEMAIL = process.env.GMAIL_DEFAULT_FROM;
+
+              strapi.db
+                .query("api::inscritos-newsletter.inscritos-newsletter")
+                .findMany({ select: ["email"] })
+                .then(async (inscritos) => {
+                  if (!inscritos?.length) return;
+
+                  console.log(
+                    `[STRAPI DEBUG] Enviando aviso formatado para ${inscritos.length} cliente(s).`,
+                  );
+
+                  // Como as variáveis acima agora possuem o texto real, o JavaScript vai injetar
+                  // os valores corretos dentro do seu HTML antes de enviar.
+                  const htmlNovoPost = `
+                  <!DOCTYPE html>
+                  <html>
+                    <head>
+                      <meta charset="utf-8">
+                    </head>
+                    <body style="background-color: #f9f9f9; padding: 20px;">
+                      <div style="font-family: Arial, sans-serif; line-height:1.6; color:#222; max-width:600px; margin:0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; border: 1px solid #eaeaea;">
+                        <h2 style="margin:0 0 12px 0; color: #111;">${titulo}</h2>
+                        <p style="margin:0 0 16px 0; font-size: 16px;">${resumo}</p>
+                        <p style="margin:0 0 24px 0;">
+                          <a href="${link}" style="background:#111; color:#fff; padding:12px 24px; border-radius:6px; text-decoration:none; display:inline-block; font-weight: bold;">
+                            Ler post completo
+                          </a>
+                        </p>
+                        <hr style="border:none; border-top:1px solid #ddd; margin:32px 0;">
+                        <p style="font-size:12px; color:#666;">Você recebeu este e-mail porque se inscreveu na nossa newsletter.</p>
+                        <h3 style="margin:0; color:#333;">Advogado Leandro Viana</h3>
+                      </div>
+                    </body>
+                  </html>
+                `;
+
+                  for (const { email } of inscritos) {
+                    try {
+                      await strapi
+                        .plugin("email")
+                        .service("email")
+                        .send({
+                          to: email,
+                          from: fromEMAIL,
+                          subject: `Leandro Viana - Novo post publicado: ${titulo}`,
+                          html: htmlNovoPost,
+                        });
+                    } catch (err) {
+                      console.error(
+                        `[ERRO NODEMAILER] ao enviar para ${email}:`,
+                        err instanceof Error ? err.message : String(err),
+                      );
+                    }
+                  }
+                })
+                .catch((error) => {
+                  console.error(
+                    `[STRAPI DEBUG] Erro ao buscar inscritos no banco:`,
+                    error,
+                  );
+                });
+            })
+            .catch((error) => {
+              console.error(
+                `[STRAPI DEBUG] Erro na query de postCompleto:`,
+                error,
+              );
+            });
+        }
+      }
+
       // Retorno obrigatório para o frontend
       return result;
     });
