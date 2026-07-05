@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import React from "react";
 import { Link } from "react-router-dom";
 import blog1 from "../../assets/blog1.png";
@@ -223,12 +224,12 @@ const Blogs = () => {
               <div className="inline h-fit w-fit bg-[rgb(210,210,210)] p-2 px-4 text-[rgb(0,0,0)]">
                 {categoriaBLOG}
               </div>
-              <span className="ml-4">{`${tempoDeLeituraDesteBLOG} minuto${tempoDeLeituraDesteBLOG > 1 ? "s" : ""} de leitura`}</span>
+              <span className="ml-4">{`4 minutos de leitura`}</span>
             </div>
             <h2 className="mt-4 mb-4 text-2xl font-bold">{tituloBLOG}</h2>
             <p className="mb-4 text-gray-700">{resumoBLOG}</p>
             <Link
-              to={"/blog/artigo-1"}
+              to={"/blog/como-proteger-seus-direitos-legais"}
               className="flex items-center font-semibold text-black hover:underline"
             >
               Leia mais

@@ -213,7 +213,6 @@ const Home = () => {
   return (
     <>
       {showModal && <ModalFormContato onClose={() => setShowModal(false)} />}
-
       {newsletterModal.show && (
         <ModalNewsletter
           type={newsletterModal.type}
@@ -222,7 +221,6 @@ const Home = () => {
           onRetry={handleRetry}
         />
       )}
-
       <div className="flex h-[120vh] w-full flex-col-reverse gap-[calc(34px+1vw)] overflow-hidden bg-white px-[24px] md:px-[34px] lg:h-[calc(100vh-58px)] lg:flex-row-reverse lg:items-center lg:px-[44px]">
         <div className="mx-auto flex h-[50vh] h-screen w-[80vw] flex-row gap-4 gap-[12px] overflow-hidden sm:w-[70vw] md:w-[60vw] lg:mx-0 lg:w-[50vw]">
           <div
@@ -335,9 +333,12 @@ const Home = () => {
                 >
                   Contato
                 </button>
-                <button className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white">
+                <Link
+                  to="/servicos"
+                  className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white"
+                >
                   Saiba Mais
-                </button>
+                </Link>
               </div>
             </main>
           )}
@@ -372,9 +373,12 @@ const Home = () => {
               </h2>
               <p className="text-base">{homeData?.sessoes[1].descricao}</p>
               <div className="mt-8 flex w-full justify-center gap-4 lg:justify-start">
-                <button className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white">
+                <Link
+                  to="/servicos"
+                  className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white"
+                >
                   Saiba Mais
-                </button>
+                </Link>
                 <button
                   className="bg-black px-6 py-3 text-white transition hover:bg-gray-900"
                   onClick={exibirFormularioNoModal}
@@ -426,9 +430,12 @@ const Home = () => {
                 onClick={() => setShowForm(true)}
               ></Link>
 */}
-              <button className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white">
+              <Link
+                to="/servicos"
+                className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white"
+              >
                 Saiba Mais
-              </button>
+              </Link>
 
               <button
                 className="bg-black px-6 py-3 text-white transition hover:bg-gray-900"
@@ -531,7 +538,7 @@ const Home = () => {
             )}
         </div>
       </section>
-
+      ///////////////////////////////////////////
       <section className="mb-10 h-fit w-full bg-white px-[24px] py-10 md:px-[34px] md:py-16 lg:px-[44px]">
         <div className="mx-auto flex max-w-[640px] flex-col items-center gap-6">
           <img src={h_icon5} />
@@ -541,7 +548,6 @@ const Home = () => {
           </p>
         </div>
       </section>
-
       <section
         className="h-fit w-full bg-white bg-cover bg-center"
         style={{ backgroundImage: `url(${h13})` }}
@@ -563,14 +569,17 @@ const Home = () => {
               >
                 Contato
               </button>
-              <button className="bg-transparent px-6 py-3 text-white shadow-[inset_0_0_0_1px_white] transition hover:bg-black hover:text-white">
+              <Link
+                to="/servicos"
+                className="bg-transparent px-6 py-3 text-white shadow-[inset_0_0_0_1px_white] transition hover:bg-black hover:text-white"
+              >
                 Saiba Mais
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
-
+      /////////////////////////////////////////////////////////////////////////////////
       <section>
         <div className="h-fit w-full px-[24px] py-20 text-center md:px-[34px] lg:px-[44px]">
           <h2 className="text-center text-4xl font-bold">
@@ -867,7 +876,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       <section
         id="newsletter-section"
         className="h-fit w-full bg-cover bg-center"

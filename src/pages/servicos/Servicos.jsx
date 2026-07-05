@@ -526,7 +526,7 @@ const Servicos = () => {
         className="h-fit w-full bg-cover bg-center"
         style={{ backgroundImage: `url(${ser7})` }}
       >
-        <div className="flex h-fit w-full flex-col gap-5 bg-[rgba(0,0,0,0.7)] px-[24px] py-16 text-start text-white md:px-[34px] lg:px-[44px] lg:py-28">
+        <div className="flex h-fit w-full flex-col gap-5 bg-[rgba(0,0,0,0.7)] px-[24px] py-16 text-center text-white md:px-[34px] lg:px-[44px] lg:py-28">
           <h1 className="text-4xl font-bold lg:text-5xl">
             Sua jornada jurídica começa aqui
           </h1>
@@ -534,15 +534,12 @@ const Servicos = () => {
             Entre em contato com Leandro hoje mesmo para discutir suas
             necessidades jurídicas e agendar uma consulta personalizada.
           </p>
-          <div className="flex w-full justify-start gap-4">
+          <div className="flex w-full justify-center gap-4">
             <button
               className="border-none bg-white px-6 py-3 text-black transition hover:bg-gray-100"
               onClick={exibirFormularioNoModal}
             >
               Contato
-            </button>
-            <button className="bg-transparent px-6 py-3 text-white shadow-[inset_0_0_0_1px_white] transition hover:bg-black hover:text-white">
-              Saiba Mais
             </button>
           </div>
         </div>

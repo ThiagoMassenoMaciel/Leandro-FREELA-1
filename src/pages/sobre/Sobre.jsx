@@ -69,6 +69,12 @@ const Sobre = () => {
             >
               Contato
             </button>
+            <Link
+              to="/servicos"
+              className="bg-white px-6 py-3 text-black shadow-[inset_0_0_0_2px_black] transition hover:bg-black hover:text-white"
+            >
+              Saiba Mais
+            </Link>
           </div>
         </div>
 
