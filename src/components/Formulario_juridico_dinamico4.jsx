@@ -1,3 +1,5 @@
+import ModalFormContatoEnviado from "./ModalFormContatoEnviado.jsx";
+
 // src/components/formulario_juridico_dinamico3.jsx
 import { useState } from "react";
 import jsPDF from "jspdf";
@@ -25,6 +27,10 @@ const FormularioJuridico4 = () => {
     email: "",
   });
   const [enviando, setEnviando] = useState(false);
+
+  //exibir a ultimo modal confirmando que enviou o formulario de contato e aparecerá os links da rede social do leandro
+  const [showModalEnviado, setShowModalEnviado] = useState(false);
+  const [mensagemModal, setMensagemModal] = useState("");
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -112,15 +118,31 @@ const FormularioJuridico4 = () => {
     URL.revokeObjectURL(url);
 
     setEnviando(false);
-
+    /* --------------------------------versão antiga que deu erro----------------------------------------
     if (resultado.success) {
-      alert(
+      let mesagge =  "Formulário enviado com sucesso! Em breve, entrarei em contato com você."
+      <ModalFormContatoEnviado mensage={mesagge} />
+      <ModalFormContatoEnviado onClose={() => setShowModal(false)} />
+    
+      mensagee =
+        "Formulário enviado com sucesso! \nEm breve, entrarei em contato com você.";
+      setShowModalEnviado(true);
+    } else {
+      mensagee =
+        "PDF baixado, mas houve erro ao enviar ao servidor.\n \n Tente novamente clicando no botão enviar formulário";
+    }
+*/
+    // CORREÇÃO 3: Usando o setState da mensagem corretamente
+    if (resultado.success) {
+      setMensagemModal(
         "Formulário enviado com sucesso! Em breve, entrarei em contato com você.",
       );
+      setShowModalEnviado(true);
     } else {
-      alert(
-        "PDF baixado, mas houve erro ao enviar ao servidor.\n \n Tente novamente clicando no botão enviar formulário",
+      setMensagemModal(
+        "PDF baixado, mas houve erro ao enviar ao servidor. Tente novamente clicando no botão enviar formulário.",
       );
+      setShowModalEnviado(true);
     }
   };
 
@@ -473,8 +495,8 @@ const FormularioJuridico4 = () => {
       </label>
 
       <p className="my-2 text-sm">
-        Click no botão "enviar formulário"para ter o link das redes sociais de
-        Leandro Viana e contato do whatsapp
+        Click no botão "enviar formulário"para ter o link das minhas redes
+        sociais: instagram e whatsapp
       </p>
 
       <button
@@ -488,6 +510,22 @@ const FormularioJuridico4 = () => {
       >
         {enviando ? "Enviando e gerando PDF..." : "Enviar Formulário"}
       </button>
+      {/* versão que eu errei     
+      ShowModalEnviado && (
+        <ModalFormContatoEnviado
+          onClose={() => setShowModalEnviado(false)}
+          mensage={mensagee}
+          zIndex={2}
+        />
+      )*/}
+      {/* CORREÇÃO : Usar a variável booleana "showModalEnviado" e passar a "mensagemModal" */}
+      {showModalEnviado && (
+        <ModalFormContatoEnviado
+          onClose={() => setShowModalEnviado(false)}
+          mensage={mensagemModal}
+          zIndex={2}
+        />
+      )}
     </div>
   );
 };
