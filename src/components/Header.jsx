@@ -7,23 +7,57 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 
 import ModalFormContato from "./ModalFormContato";
+import ModalFormContatoEnviado from "./ModalFormContatoEnviado";
 
 const Header = ({ suaveTransicao }) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
   const [showModal, setShowModal] = useState(false); // Novo estado para modal
 
-  const exibirFormularioNoModal = () => {
+  // Estado para o modal do formulário de contato
+  const [showModalFormContato, setShowModalFormContato] = useState(false);
+
+  // 2. Novos estados para controlar o modal de sucesso na tela inteira
+  const [showModalEnviado, setShowModalEnviado] = useState(false);
+  const [mensagemSucesso, setMensagemSucesso] = useState("");
+
+  const exibirFormularioNoModal1 = () => {
     setShowModal(true); // Abre o modal
+  };
+  const exibirFormularioNoModal = () => {
+    setShowModalFormContato(true); // Abre o modal
   };
 
   const AfterClicked = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  // 3. Função que será acionada quando o formulário for enviado com sucesso
+  const handleFormContatoSucessoEnvio = (mensagem) => {
+    setShowModalFormContato(false); // Fecha o modal do formulário
+    setMensagemSucesso(mensagem); // Define a mensagem do backend
+    setShowModalEnviado(true); // Abre o modal de sucesso ocupando toda a viewport
+  };
+
   return (
     <>
-      {showModal && <ModalFormContato onClose={() => setShowModal(false)} />}
+      {/* Modal do Formulário - Passamos a função handleSucessoEnvio como prop */}
+      {showModalFormContato && (
+        <ModalFormContato
+          onClose={() => setShowModal(false)}
+          onSucessoo={handleFormContatoSucessoEnvio}
+        />
+      )}
+
+      {/* Modal de Sucesso - Renderizado na raiz do Header para ocupar toda a tela */}
+      {showModalEnviado && (
+        <ModalFormContatoEnviado
+          onClose={() => setShowModalEnviado(false)}
+          mensage={mensagemSucesso}
+          zIndex={10}
+        />
+      )}
+      {/*showModal && <ModalFormContato onClose={() => setShowModal(false)} />*/}
       <header
         className={`fixed top-0 left-0 z-50 flex w-full items-center justify-between bg-white px-[24px] py-1 text-black drop-shadow-md md:px-[34px] lg:px-[44px] ${suaveTransicao}`}
       >

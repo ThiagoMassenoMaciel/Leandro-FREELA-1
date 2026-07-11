@@ -18,7 +18,7 @@ const areas = [
   "Conciliação ou Mediação",
 ];
 
-const FormularioJuridico4 = () => {
+const FormularioJuridico4 = ({ onSucesso }) => {
   const [areaSelecionada, setAreaSelecionada] = useState("");
   const [formData, setFormData] = useState({
     area: "",
@@ -131,7 +131,7 @@ const FormularioJuridico4 = () => {
       mensagee =
         "PDF baixado, mas houve erro ao enviar ao servidor.\n \n Tente novamente clicando no botão enviar formulário";
     }
-*/
+
     // CORREÇÃO 3: Usando o setState da mensagem corretamente
     if (resultado.success) {
       setMensagemModal(
@@ -141,6 +141,22 @@ const FormularioJuridico4 = () => {
     } else {
       setMensagemModal(
         "PDF baixado, mas houve erro ao enviar ao servidor. Tente novamente clicando no botão enviar formulário.",
+      );
+      setShowModalEnviado(true);
+    }
+*/
+    // mudei outra vez para ajeitar o bug :----> A MUDANÇA PRINCIPAL:
+    if (resultado.success) {
+      // Em vez de abrir dentro, chamamos a função do Header!
+      if (onSucesso) {
+        onSucesso(
+          "Formulário enviado com sucesso! \nEm breve, entrarei em contato com você.",
+        );
+      }
+    } else {
+      // Se houver erro de servidor, avisa internamente para tentar de novo
+      setMensagemModal(
+        "PDF baixado, mas houve erro ao enviar ao servidor.\n \nTente novamente clicando no botão enviar formulário.",
       );
       setShowModalEnviado(true);
     }

@@ -3,7 +3,7 @@ import FormularioJuridico4 from "./Formulario_juridico_dinamico4.jsx"; // Ajuste
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const ModalFormContato = ({ onClose }) => {
+const ModalFormContato = ({ onClose, onSucessoo }) => {
   return (
     <div
       className="fixed inset-0 z-51 flex h-screen w-screen items-center justify-center bg-black/50 backdrop-blur-sm" // Overlay semi-transparente com blur
@@ -28,7 +28,8 @@ const ModalFormContato = ({ onClose }) => {
         </h2>
 
         {/* O form em si */}
-        <FormularioJuridico4 className="w-full" />
+        {/* 2. Repassamos a prop 'onSucessoo' para o componente do formulário */}
+        <FormularioJuridico4 className="w-full" onSucesso={onSucessoo} />
       </div>
     </div>
   );

@@ -538,7 +538,7 @@ const Home = () => {
             )}
         </div>
       </section>
-      ///////////////////////////////////////////
+
       <section className="mb-10 h-fit w-full bg-white px-[24px] py-10 md:px-[34px] md:py-16 lg:px-[44px]">
         <div className="mx-auto flex max-w-[640px] flex-col items-center gap-6">
           <img src={h_icon5} />
@@ -579,7 +579,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      /////////////////////////////////////////////////////////////////////////////////
+
       <section>
         <div className="h-fit w-full px-[24px] py-20 text-center md:px-[34px] lg:px-[44px]">
           <h2 className="text-center text-4xl font-bold">

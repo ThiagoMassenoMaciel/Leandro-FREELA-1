@@ -4,7 +4,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 const ModalFormContatoEnviado = ({ onClose, mensage, zIndex }) => {
   return (
     <div
-      className="fixed inset-0 z-51 flex items-center justify-center bg-black/50 backdrop-blur-sm" // Overlay semi-transparente com blur
+      className="fixed inset-0 z-[51] flex items-center justify-center bg-black/50 backdrop-blur-sm" // Overlay semi-transparente com blur
       /*   style={{
         zIndex: `${Number(51 + zIndex)}`,
       }} */
