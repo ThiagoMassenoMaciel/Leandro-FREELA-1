@@ -29,10 +29,18 @@ const Footer = () => {
           </ul>
         </nav>
         <div className="flex gap-4">
-          <a href="http://" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon className="text-3xl" icon={faInstagram} />
           </a>
-          <a href="http://" target="_blank" rel="noopener noreferrer">
+          <a
+            href=" https://wa.me/5585999269632?text=Olá%20!%20Estou%20interessado%20em%20uma%20consultoria%20juridica"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon className="text-3xl" icon={faWhatsapp} />
           </a>
         </div>

@@ -1,7 +1,15 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const ModalFormContatoEnviado = ({ onClose, mensage, zIndex }) => {
+import "./link_social_midias.css";
+
+const ModalFormContatoEnviado = ({
+  onClose,
+  mensage,
+  zIndex,
+  url_link,
+  name_link,
+}) => {
   return (
     <div
       className="fixed inset-0 z-[51] flex items-center justify-center bg-black/50 backdrop-blur-sm" // Overlay semi-transparente com blur
@@ -27,6 +35,19 @@ const ModalFormContatoEnviado = ({ onClose, mensage, zIndex }) => {
           {/*Responda este Formulário de Contato Jurídico,*/}
           Formulário de Contato
         </h2>
+        <div id="links_social_midias">
+          {url_link.map((data, index) => {
+            return (
+              <a
+                href={url_link[index]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {name_link[index]}
+              </a>
+            );
+          })}
+        </div>
         <p>
           <b>{mensage}</b>
         </p>

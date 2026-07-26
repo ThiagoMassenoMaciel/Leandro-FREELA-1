@@ -540,6 +540,12 @@ const FormularioJuridico4 = ({ onSucesso }) => {
           onClose={() => setShowModalEnviado(false)}
           mensage={mensagemModal}
           zIndex={2}
+          url_link={[
+            " https://wa.me/5585988902400",
+            "https://www.instagram.com/",
+            "https://www.facebook.com/",
+          ]}
+          name_link={["Whatsapp", "Instagram", "Facebook"]}
         />
       )}
     </div>
