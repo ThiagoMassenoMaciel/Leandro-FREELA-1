@@ -515,3 +515,24 @@
 26-07-2026
   07:36 até
 ```
+
+erros
+--commit
+Date: Sun Jul 26 15:32:09 2026 -0300
+
+VERIFICAR O PROCESSO DE ENVIAR FORMULARIO DE CONTATO E APARECER O MODAL aviso
+
+apertei no botão contato da section 1 pg HOME
+==========preenchi o formulario e apertei no botão enviar formulário
+==========baixou pdf e enviou para email
+====================NÃO APARECEU MODAL AVISO COM OS LINKS
+
+apertei no botão contato da section 2 pg HOME
+==========preenchi o formulario e apertei no botão enviar formulário
+==========baixou pdf e enviou para email
+====================NÃO APARECEU MODAL AVISO COM OS LINKS
+
+apertei no botão "entrar em contato" do header
+==========preenchi o formulario e apertei no botão enviar formulário
+==========baixou pdf e não enviou para email e nem enviou para servidor
+====================NÃO APARECEU MODAL AVISO COM OS LINKS

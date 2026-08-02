@@ -156,7 +156,7 @@ const FormularioJuridico4 = ({ onSucesso }) => {
     } else {
       // Se houver erro de servidor, avisa internamente para tentar de novo
       setMensagemModal(
-        "PDF baixado, mas houve erro ao enviar ao servidor.\n \nTente novamente clicando no botão enviar formulário.",
+        "\n\nPDF baixado, mas houve erro ao enviar ao servidor.\n \nTente novamente clicando no botão enviar formulário.",
       );
       setShowModalEnviado(true);
     }
@@ -541,7 +541,7 @@ const FormularioJuridico4 = ({ onSucesso }) => {
           mensage={mensagemModal}
           zIndex={2}
           url_link={[
-            " https://wa.me/5585988902400",
+            "https://wa.me/5585988902400",
             "https://www.instagram.com/",
             "https://www.facebook.com/",
           ]}

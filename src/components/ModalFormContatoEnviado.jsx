@@ -36,19 +36,21 @@ const ModalFormContatoEnviado = ({
           Formulário de Contato
         </h2>
         <div id="links_social_midias">
+          {console.log("\n\n\n--------\n\n\n--->", url_link)}
           {url_link.map((data, index) => {
             return (
               <a
                 href={url_link[index]}
                 target="_blank"
                 rel="noopener noreferrer"
+                key={`${index}`}
               >
                 {name_link[index]}
               </a>
             );
           })}
         </div>
-        <p>
+        <p className="m-4">
           <b>{mensage}</b>
         </p>
       </div>

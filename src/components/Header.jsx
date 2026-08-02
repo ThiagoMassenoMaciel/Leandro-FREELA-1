@@ -44,7 +44,7 @@ const Header = ({ suaveTransicao }) => {
       {/* Modal do Formulário - Passamos a função handleSucessoEnvio como prop */}
       {showModalFormContato && (
         <ModalFormContato
-          onClose={() => setShowModal(false)}
+          onClose={() => setShowModalFormContato(false)}
           onSucessoo={handleFormContatoSucessoEnvio}
         />
       )}

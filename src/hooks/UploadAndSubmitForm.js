@@ -53,7 +53,7 @@ const UploadAndSubmitForm = async (formData, pdfBlob, pdfName) => {
 
     return { success: true };
   } catch (error) {
-    console.error("Erro ao enviar formulário :\n"); //, error, error.message
+    console.error("\n\n------>Erro ao enviar formulário :\n"); //, error, error.message
     console.log("---------------", error);
     return { success: false, error: error.message };
   }
