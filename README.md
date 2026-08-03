@@ -536,3 +536,7 @@ apertei no botão "entrar em contato" do header
 ==========preenchi o formulario e apertei no botão enviar formulário
 ==========baixou pdf e não enviou para email e nem enviou para servidor
 ====================NÃO APARECEU MODAL AVISO COM OS LINKS
+
+02-08-2026
+
+Fiz ajuste em todos os botões contato do header e da pagina home

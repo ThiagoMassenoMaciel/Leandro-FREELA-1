@@ -55,9 +55,14 @@ const Header = ({ suaveTransicao }) => {
           onClose={() => setShowModalEnviado(false)}
           mensage={mensagemSucesso}
           zIndex={10}
+          url_link={[
+            "https://wa.me/5585988902400",
+            "https://www.instagram.com/",
+            "https://www.facebook.com/",
+          ]}
+          name_link={["Whatsapp", "Instagram", "Facebook"]}
         />
       )}
-      {/*showModal && <ModalFormContato onClose={() => setShowModal(false)} />*/}
       <header
         className={`fixed top-0 left-0 z-50 flex w-full items-center justify-between bg-white px-[24px] py-1 text-black drop-shadow-md md:px-[34px] lg:px-[44px] ${suaveTransicao}`}
       >

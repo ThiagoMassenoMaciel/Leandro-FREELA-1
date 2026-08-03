@@ -32,6 +32,7 @@ import h_icon5 from "../../assets/h_icon5.svg";
 
 import GetDataHome from "../../hooks/GetDataHome.js";
 import ModalFormContato from "../../components/ModalFormContato.jsx";
+import ModalFormContatoEnviado from "../../components/ModalFormContatoEnviado.jsx";
 import UseStrapiURL from "../../hooks/UseStrapiURL.js";
 import { useNewsletter } from "../../hooks/useNewsletter.js";
 import ModalNewsletter from "../../components/ModalNewsletter.jsx";
@@ -77,10 +78,10 @@ const Home = () => {
     handleRetry,
   } = useNewsletter();
 
-  const [showModal, setShowModal] = useState(false); // Novo estado para modal
+  const [showModalFormContato, setShowModalFormContato] = useState(false); // Novo estado para modal
 
   const exibirFormularioNoModal = () => {
-    setShowModal(true); // Abre o modal
+    setShowModalFormContato(true); // Abre o modal
   };
 
   /*
@@ -210,9 +211,38 @@ const Home = () => {
 
   // 2. AGORA VOCÊ USA O OBJETO componentsMarkdown QUE CRIOU como prop do ReactMarkdown lá embaixo
 
+  // os hooks de estado para garantir que fechar modal formulario contato e abra formulario de aviso do sucesso enviado
+  // 2. Novos estados para controlar o modal de sucesso na tela inteira
+  const [showModalEnviado, setShowModalEnviado] = useState(false);
+  const [mensagemSucesso, setMensagemSucesso] = useState("");
+  // 3. Função que será acionada quando o formulário Contato for enviado com sucesso
+  const handleFormContatoSucessoEnvio = (mensagem) => {
+    setShowModalFormContato(false); // Fecha o modal do formulário
+    setMensagemSucesso(mensagem); // Define a mensagem do backend
+    setShowModalEnviado(true); // Abre o modal de sucesso ocupando toda a viewport
+  };
   return (
     <>
-      {showModal && <ModalFormContato onClose={() => setShowModal(false)} />}
+      {showModalFormContato && (
+        <ModalFormContato
+          onClose={() => setShowModal(false)}
+          onSucessoo={handleFormContatoSucessoEnvio}
+        />
+      )}
+      {/* Modal de Sucesso - Renderizado na raiz do Header para ocupar toda a tela */}
+      {showModalEnviado && (
+        <ModalFormContatoEnviado
+          onClose={() => setShowModalEnviado(false)}
+          mensage={mensagemSucesso}
+          zIndex={10}
+          url_link={[
+            "https://wa.me/5585988902400",
+            "https://www.instagram.com/",
+            "https://www.facebook.com/",
+          ]}
+          name_link={["Whatsapp", "Instagram", "Facebook"]}
+        />
+      )}
       {newsletterModal.show && (
         <ModalNewsletter
           type={newsletterModal.type}

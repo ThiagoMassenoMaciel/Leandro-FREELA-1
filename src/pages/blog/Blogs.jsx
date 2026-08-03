@@ -249,7 +249,7 @@ const Blogs = () => {
       >
         {/* categorias do blog */}
         {tags_CATEGORIAS_blog.map((tag, index) => (
-          <a className="h-fit w-fit no-underline" href="#section3">
+          <a key={index} className="h-fit w-fit no-underline" href="#section3">
             <button
               key={index}
               className={`m-2 ${tagSelecionada === index ? `border border-black bg-white` : `bg-transparent`} px-4 py-2 text-sm font-bold text-black hover:bg-gray-400`}

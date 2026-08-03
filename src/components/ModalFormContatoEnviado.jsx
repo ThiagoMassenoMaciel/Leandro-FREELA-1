@@ -44,6 +44,7 @@ const ModalFormContatoEnviado = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 key={`${index}`}
+                className="link_social_midias"
               >
                 {name_link[index]}
               </a>

@@ -30,7 +30,7 @@ const FormularioJuridico4 = ({ onSucesso }) => {
 
   //exibir a ultimo modal confirmando que enviou o formulario de contato e aparecerá os links da rede social do leandro
   const [showModalEnviado, setShowModalEnviado] = useState(false);
-  const [mensagemModal, setMensagemModal] = useState("");
+  //const [mensagemModal, setMensagemModal] = useState("");
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -155,10 +155,10 @@ const FormularioJuridico4 = ({ onSucesso }) => {
       }
     } else {
       // Se houver erro de servidor, avisa internamente para tentar de novo
-      setMensagemModal(
-        "\n\nPDF baixado, mas houve erro ao enviar ao servidor.\n \nTente novamente clicando no botão enviar formulário.",
+      onSucesso(
+        "\n\nPDF baixado, mas houve erro ao enviar ao servidor.\n \nTente novamente o formulário.",
       );
-      setShowModalEnviado(true);
+      //setShowModalEnviado(true);
     }
   };
 
